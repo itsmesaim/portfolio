@@ -141,6 +141,44 @@ export const projects = [
     status: "live",
     hasImages: true,
   },
+  {
+    id: "south-asia-collective",
+    title: "South Asia Collective",
+    tagline: "Volunteer Project · Multilingual Site + CMS for a Dublin Activist Group",
+    description:
+      "A full website and content system for South Asia Collective Ireland, a grassroots group in Dublin: a Next.js public site in 14 languages, a Payload CMS admin where volunteers publish without touching code, and everything deployed on a self-managed VPS.",
+    images: [
+      "/projects/SouthAsiaCollective-1.webp",
+      "/projects/SouthAsiaCollective-2.webp",
+      "/projects/SouthAsiaCollective-3.webp",
+      "/projects/SouthAsiaCollective-4.webp",
+    ],
+    problem:
+      "The group organises protests and vigils in Dublin, but everything lived in WhatsApp chats and Instagram posts. They needed one home for events, statements, photos, and press material that non-technical volunteers could update, that worked on a phone at a protest, in the languages their community actually speaks, and that was careful with people's data. Many of the people posting are not developers, and some should not be publicly named on what they write.",
+    whatIBuilt:
+      "Two apps. A Next.js 16 App Router site (ISR, 60 s) renders the public pages in 14 languages, including right-to-left Urdu, with self-hosted fonts for every script. A Payload CMS 3 admin on MongoDB holds posts, events, a timeline, press kits, gallery, team, and site settings. Writers, sub-admins, and admins get different permissions, each person signs in with a password plus an authenticator-app code (TOTP), and logins lock after repeated failures. Posts come as Blog, News, or Statement and can be signed by the writer or by the collective. Events have share captions, an Instagram-story poster generated as an image, and Add to calendar links that open a pre-filled event in Google Calendar or Outlook instead of making people download a file. Each protest gets its own press kit page written in the CMS. The newsletter uses double opt-in with the consent text stored, and embeds from X, YouTube, TikTok, and Instagram stay blocked until a visitor accepts cookies. Setting an LLM API key (DeepSeek, Mistral, or Claude) makes the CMS fill any empty translation from the English text in the background, and it never overwrites something a person typed. On the server, the CMS and the site run as separate pm2 processes behind nginx on a CloudPanel VPS, with per-IP rate limiting on the API.",
+    unique:
+      "It is built around the people who will actually run it. Editors get plain hints right under each field, stacked blank lines are cleaned up on the site, pasted web addresses become real links, and a Google Doc link on its own line turns into an 'Open the full document' button. The privacy side is part of the design, not an afterthought: no analytics, nothing from third parties before consent, a hidden real author behind a public byline, and a break-glass switch if someone loses their phone. SEO is handled per page with hreflang for every language, a sitemap, and structured data. I tested the phone layout with a headless browser at several widths, because most visitors arrive from WhatsApp on a phone.",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Payload CMS",
+      "MongoDB",
+      "Cloudinary",
+      "Nodemailer",
+      "TOTP 2FA",
+      "LLM translation (DeepSeek / Mistral / Claude)",
+      "ISR",
+      "JSON-LD / hreflang",
+      "Nginx",
+      "pm2",
+      "CloudPanel VPS",
+    ],
+    live: "https://www.southasiacollective.ie",
+    status: "live",
+    hasImages: true,
+  },
 
   {
     id: "diabeto-predict",

@@ -24,6 +24,36 @@ export function HeroSection({ showCv = false }) {
             "radial-gradient(ellipse at 75% 50%, rgba(62,255,194,0.06) 0%, transparent 65%)",
         }}
       />
+      <Box
+        sx={{
+          display: { xs: "none", lg: "block" },
+          position: "absolute",
+          right: { lg: 64, xl: 96 },
+          top: "14%",
+          zIndex: 5,
+          width: { lg: 340, xl: 400 },
+          aspectRatio: "4/5",
+          overflow: "hidden",
+          pointerEvents: "none",
+          maskImage:
+            "radial-gradient(ellipse at 50% 42%, #000 52%, transparent 76%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse at 50% 42%, #000 52%, transparent 76%)",
+        }}
+      >
+        <Box
+          component="img"
+          src="/me.webp"
+          alt="Saim Kaskar"
+          sx={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center 18%",
+            filter: "grayscale(15%)",
+          }}
+        />
+      </Box>
       <HeroText showCv={showCv} />
       <ScrollHint />
 

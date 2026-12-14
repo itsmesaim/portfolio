@@ -31,8 +31,6 @@ const MATERIAL_COLORS = {
   mat14: "#00C896",
 };
 
-useGLTF.preload("/models/rocket.glb");
-
 function RocketModel({ angle }) {
   const groupRef = useRef(null);
   const { scene } = useGLTF("/models/rocket.glb");

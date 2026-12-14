@@ -3,9 +3,9 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { Providers } from "./Providers";
 
 const SITE_URL = "https://saimjs.com";
-const TITLE = "Saim Kaskar | Junior Full-Stack Developer in Dublin";
+const TITLE = "Saim Kaskar | Full-Stack Developer in Dublin";
 const DESCRIPTION =
-  "Junior full-stack developer in Dublin. I build React and Node apps and have worked with LangChain and LangGraph. MSc Computing, Griffith College. Open to work.";
+  "Full-stack developer (React, Node.js, Python) who builds AI features. Dublin. Eligible to work in Ireland (Stamp 1G). Open to graduate and junior roles.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,13 +20,13 @@ export const metadata = {
   publisher: "Saim Kaskar",
   keywords: [
     "Saim Kaskar",
-    "junior full-stack developer Dublin",
+    "full-stack developer Dublin",
+    "graduate developer Ireland",
     "React developer Ireland",
     "Node.js developer Dublin",
     "LangChain",
     "LangGraph",
     "OpenAI",
-    "agentic AI",
     "Next.js",
     "Griffith College Dublin",
     "open to work",
@@ -95,7 +95,7 @@ const jsonLd = {
       url: SITE_URL,
       image: `${SITE_URL}/me.webp`,
       email: "mailto:saimkaskar1@gmail.com",
-      jobTitle: "Junior Full-Stack Developer",
+      jobTitle: "Full-Stack Developer",
       description: DESCRIPTION,
       address: {
         "@type": "PostalAddress",

@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import { theme } from "@/lib/theme";
-import { BootScreen } from "@/components/layout/BootScreen";
 import { ScrollProgress } from "@/components/shared/ScrollProgress";
 import { StatusBar } from "@/components/layout/StatusBar";
 import { Navbar } from "@/components/layout/Navbar";
@@ -27,7 +26,6 @@ export function Providers({ children }) {
       <CssBaseline />
       {mounted && (
         <>
-          <BootScreen />
           <ScrollProgress />
           <NeuralBackground />
           <StatusBar />

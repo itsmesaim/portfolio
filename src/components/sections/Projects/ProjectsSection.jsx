@@ -6,10 +6,33 @@ import { projects, clientWork } from "@/data/projects";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectModal } from "./ProjectModal";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
-import { SectionModel } from "@/components/shared/SectionModel";
+import { LazyModel } from "@/components/shared/LazyModel";
 
-const visibleProjects = projects.filter((p) => p.hasImages);
-const hiddenProjects = projects.filter((p) => !p.hasImages);
+const TOP_IDS = [
+  "jobradar-ai",
+  "memon-cloth-store",
+  "south-asia-collective",
+  "pong-mern",
+  "meetx",
+  "f1-stats-manager",
+];
+
+function isCollapsed(project) {
+  if (project.id === "f1-stats-manager") return false;
+  return project.status === "coursework" || project.status === "academic";
+}
+
+const orderedProjects = [...projects].sort((a, b) => {
+  const ia = TOP_IDS.indexOf(a.id);
+  const ib = TOP_IDS.indexOf(b.id);
+  if (ia === -1 && ib === -1) return 0;
+  if (ia === -1) return 1;
+  if (ib === -1) return -1;
+  return ia - ib;
+});
+
+const visibleProjects = orderedProjects.filter((p) => !isCollapsed(p));
+const hiddenProjects = orderedProjects.filter((p) => isCollapsed(p));
 
 const mono = {
   fontFamily: '"Geist Mono","Courier New",monospace',
@@ -21,7 +44,9 @@ const mono = {
 export function ProjectsSection() {
   const [selected, setSelected] = useState(null);
   const [showAll, setShowAll] = useState(false);
-  const shown = showAll ? projects : visibleProjects;
+  const shown = showAll
+    ? [...visibleProjects, ...hiddenProjects]
+    : visibleProjects;
 
   return (
     <SectionWrapper
@@ -32,7 +57,7 @@ export function ProjectsSection() {
         px: { xs: 3, md: 5, lg: 6 },
       }}
     >
-      <SectionModel
+      <LazyModel
         path="/models/orb.glb"
         scale={0.5}
         sx={{ top: 24, right: { xs: 24, md: 64 } }}

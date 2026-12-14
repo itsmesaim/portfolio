@@ -1,23 +1,23 @@
 export const projects = [
   {
     id: "jobradar-ai",
-    title: "JobRadar AI",
-    tagline: "Agentic Job Search Copilot · LangGraph",
+    title: "Candour (formerly JobRadar AI)",
+    tagline: "Live · LangGraph",
     description:
-      "A job search tool. It pulls live listings and company job boards, rates each one against your CV, and drafts a tailored CV and cover letter for the good matches. Each job also has its own chat and a Kanban tracker.",
+      "A live job search app that crawls job boards, rates each listing against your CV with AI, and tracks applications on a Kanban board.",
     images: [
-      "/projects/JobRadarAI-1.webp",
-      "/projects/JobRadarAI-2.webp",
-      "/projects/JobRadarAI-3.webp",
-      "/projects/JobRadarAI-4.webp",
-      "/projects/JobRadarAI-5.webp",
+      "/projects/candour-1.webp",
+      "/projects/candour-2.webp",
+      "/projects/candour-3.webp",
+      "/projects/candour-4.webp",
+      "/projects/candour-5.webp",
     ],
     problem:
       "I was scrolling through hundreds of listings, then forgetting where I'd applied. Keyword-overlap scores kept pushing me toward roles that were clearly wrong, and tailoring a CV for each decent one took as long as finding it. I wanted something that filters honestly, learns from my corrections, and writes the first draft.",
     whatIBuilt:
-      "A FastAPI + React/TypeScript app where you upload a CV once (PDF, Word, ODT, text, or LaTeX), set role, location, work-mode, and visa preferences, and the system crawls Jooble, JobsAPI (Indeed), and company ATS boards (Greenhouse, Lever, Ashby public feeds) in parallel. Each posting is rated 1-10 against the parsed CV with structured Pydantic output: score, matched strengths, essential vs preferred gaps, a verdict, auto-reject, and tailoring tips. Obvious mismatches never hit the LLM. A cosine-similarity pre-filter scores them cheaply. Surviving JDs are chunked into FAISS so the model reads the relevant parts of long postings instead of a truncated dump. You can star-rate the rating and leave a note; those corrections are retrieved as calibration context the next time a similar job is scored. Strong matches (6+) can generate an apply pack over SSE, run as a LangGraph StateGraph: draft, independent ATS critique that tiers each issue (R1/R2/R3) and assigns an owner, one bounded revision only for drafter-owned R1/R2 issues, then a humanize pass. A deterministic integrity check reverts the humanized draft if any bullet, number, or fact drifts. Output is existing CV bullets rewritten in Google XYZ format plus a structured cover letter, compiled to PDF with Tectonic across selectable CV templates, without inventing metrics. Every job gets its own fenced chat: rating Q&A, build or rebuild the pack, draft answers to employer form questions, and propose MASTER CV additions ('add Rust as a skill') as cards you edit and accept before anything is written. Every job moves through a Kanban tracker from New to Saved to Applied to Interviewing to Offer or Rejected. Freemium quotas, an admin model catalog, GDPR-style data export/delete, and EU-default LLM routing (Mistral) sit underneath.",
+      "FastAPI on the back, React and TypeScript on the front. You upload a CV once. It crawls Jooble, Indeed, and the public company boards, then rates each listing against that CV. Anything that's an obvious mismatch gets thrown out before the model runs. A strong match gets a tailored CV and cover letter from a LangGraph flow, and the jobs sit on a Kanban.",
     unique:
-      "CV parsing and bulk rating can use different LLM providers (Ollama, OpenAI, xAI, Mistral, DeepSeek), picked per user in Settings, and LangSmith traces every call. Cheap embeddings drop obvious mismatches before the LLM sees them, and your star ratings feed back in as context for similar jobs. Hard disqualifiers (management vs IC, senior vs junior, visa sponsorship) are separate from skill gaps, and two or more essential gaps cap the score at 6. The apply pack runs as a LangGraph flow where a second pass that didn't write the draft tries to pick holes in it. Issues go to the reviser, the humanizer, or back to you as 'Needs your input', and anything unresolved is flagged on the job instead of hidden.",
+      "Star a bad rating and leave a note, and that comes back the next time a similar job is scored. The apply pack is a LangGraph flow: one pass writes the draft, another picks holes in it, there's one revision, and a check puts the old draft back if a fact moved.",
     stack: [
       "FastAPI",
       "React",
@@ -37,7 +37,7 @@ export const projects = [
       "Greenhouse/Lever/Ashby",
       "Tectonic (LaTeX)",
     ],
-    live: "https://jobradar.saimjs.com",
+    live: "https://candourai.saimjs.com",
     github: "https://github.com/itsmesaim/jobRadarAI",
     status: "live",
     hasImages: true,
@@ -55,7 +55,7 @@ export const projects = [
     whatIBuilt:
       "An NS-3 (C++) simulation of a smart city 6G network with simulated attacks. Multiple ML models were trained and compared for threat classification, with a React dashboard plus WebSocket integration for real-time alerts and human-in-the-loop review.",
     unique:
-      "Modelled a genuine agentic AI system, one that learns and improves from human operator decisions over time. The dashboard isn't just a viewer; it's part of the training loop.",
+      "Operators check the alerts on the dashboard, and those calls go back into training.",
     stack: [
       "Python",
       "scikit-learn",
@@ -111,7 +111,7 @@ export const projects = [
     title: "Memon Cloth Store",
     tagline: "Freelance · Full-Stack E-Commerce for a Family Clothing Business",
     description:
-      "Complete online store rebuild for a real Mumbai clothing shop: Next.js storefront, standalone React admin panel, and an Express/MongoDB API tying together payments, shipping, and email, all deployed on a self-managed VPS.",
+      "Online store for a clothing shop in Mumbai. Stock is per colour, payments go through Razorpay, shipping through Shiprocket, and I run the VPS.",
     images: [
       "/projects/MemonClothStore-1.webp",
       "/projects/MemonClothStore-2.webp",
@@ -144,9 +144,10 @@ export const projects = [
   {
     id: "south-asia-collective",
     title: "South Asia Collective",
-    tagline: "Volunteer Project · Multilingual Site + CMS for a Dublin Activist Group",
+    tagline:
+      "Volunteer Project · Multilingual Site + CMS for a Dublin Activist Group",
     description:
-      "A full website and content system for South Asia Collective Ireland, a grassroots group in Dublin: a Next.js public site in 14 languages, a Payload CMS admin where volunteers publish without touching code, and everything deployed on a self-managed VPS.",
+      "Site for South Asia Collective in Dublin. The public pages are in 14 languages, and the volunteers publish them in Payload CMS.",
     images: [
       "/projects/SouthAsiaCollective-1.webp",
       "/projects/SouthAsiaCollective-2.webp",
@@ -183,9 +184,9 @@ export const projects = [
   {
     id: "diabeto-predict",
     title: "Diabeto Predict",
-    tagline: "ML-Powered Diabetes Risk Screening",
+    tagline: "Coursework · Pima dataset model",
     description:
-      "A full-stack health screening app with a React questionnaire frontend and a Flask REST API that runs a scikit-learn model trained on the Pima Indians diabetes dataset.",
+      "Coursework model demo. A React questionnaire and a Flask API run a scikit-learn model on the Pima Indians diabetes dataset. It is not a clinical tool.",
     images: [
       "/projects/diabeto-1.webp",
       "/projects/diabeto-2.webp",
@@ -209,7 +210,7 @@ export const projects = [
     ],
     live: "https://diabetio.saimjs.com",
     github: "https://github.com/itsmesaim/diabetic_prediction",
-    status: "completed",
+    status: "coursework",
     hasImages: true,
   },
 
@@ -218,7 +219,7 @@ export const projects = [
     title: "PONG-MERN",
     tagline: "Real-Time Multiplayer Pong",
     description:
-      "Server-authoritative multiplayer Pong with optional accounts, persistent stats, power-up orbs, and reconnect grace handling. Deployed live at pong.saimjs.com.",
+      "Multiplayer Pong, and it's live. The server runs the physics, and if you drop you get 10 seconds to reconnect.",
     images: [
       "/projects/pong-1.webp",
       "/projects/pong-2.webp",

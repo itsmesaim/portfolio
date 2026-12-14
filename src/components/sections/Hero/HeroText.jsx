@@ -1,9 +1,9 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { motion } from "motion/react";
 import { MagneticButton } from "@/components/shared/MagneticButton";
+import { personal } from "@/data/personal";
 
 const mono = {
   fontFamily: '"Geist Mono","Courier New",monospace',
@@ -12,88 +12,7 @@ const mono = {
   fontSize: "0.72rem",
 };
 
-const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ01!#$%";
-
-// Single letter that scrambles then locks
-function ScrambleLetter({ char, startDelay, isSpace }) {
-  const [display, setDisplay] = useState("█");
-  const [locked, setLocked] = useState(false);
-  const intervalRef = useRef(null);
-
-  useEffect(() => {
-    if (isSpace) {
-      setDisplay(" ");
-      setLocked(true);
-      return;
-    }
-
-    const startTimer = setTimeout(() => {
-      // Begin scrambling
-      intervalRef.current = setInterval(() => {
-        setDisplay(
-          SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)],
-        );
-      }, 45);
-
-      // Lock to correct char
-      const lockTimer = setTimeout(() => {
-        clearInterval(intervalRef.current);
-        setDisplay(char);
-        setLocked(true);
-      }, 380);
-
-      return () => clearTimeout(lockTimer);
-    }, startDelay);
-
-    return () => {
-      clearTimeout(startTimer);
-      clearInterval(intervalRef.current);
-    };
-  }, [char, startDelay, isSpace]);
-
-  return (
-    <motion.span
-      animate={{
-        color: locked ? undefined : "#3EFFC2",
-        opacity: locked ? 1 : 0.9,
-      }}
-      transition={{ duration: 0.1 }}
-      style={{
-        display: "inline-block",
-        minWidth: isSpace ? "0.3em" : undefined,
-      }}
-    >
-      {display}
-    </motion.span>
-  );
-}
-
-function ScrambleName({ text, color, baseDelay = 0 }) {
-  const letters = text.split("");
-  return (
-    <Typography
-      component="span"
-      sx={{
-        fontFamily: '"Clash Display",sans-serif',
-        fontWeight: 600,
-        fontSize: "clamp(4rem, 14vw, 14rem)",
-        lineHeight: 0.86,
-        letterSpacing: "-0.045em",
-        color: color,
-        display: "block",
-      }}
-    >
-      {letters.map((char, i) => (
-        <ScrambleLetter
-          key={i}
-          char={char}
-          isSpace={char === " "}
-          startDelay={baseDelay + i * 55}
-        />
-      ))}
-    </Typography>
-  );
-}
+const CV_HREF = "/cv/saim-kaskar.pdf";
 
 const up = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -101,7 +20,17 @@ const up = (delay = 0) => ({
   transition: { delay, duration: 0.7, ease: [0.16, 1, 0.3, 1] },
 });
 
-export function HeroText() {
+const linkSx = {
+  fontFamily: '"Satoshi",sans-serif',
+  fontSize: { xs: "1rem", md: "1.1rem" },
+  fontWeight: 500,
+  color: "#707070",
+  textDecoration: "none",
+  transition: "color 0.2s ease",
+  "&:hover": { color: "#3EFFC2" },
+};
+
+export function HeroText({ showCv = false }) {
   return (
     <Box
       sx={{
@@ -116,7 +45,6 @@ export function HeroText() {
         pb: { xs: 6, md: 8 },
       }}
     >
-      {/* Section indicator, top left */}
       <Box
         sx={{
           position: "absolute",
@@ -135,7 +63,6 @@ export function HeroText() {
         </motion.div>
       </Box>
 
-      {/* Right metadata, desktop only */}
       <Box
         sx={{
           position: "absolute",
@@ -146,78 +73,73 @@ export function HeroText() {
           gap: 1.5,
           textAlign: "right",
           pointerEvents: "all",
+          maxWidth: 320,
         }}
       >
-        {[
-          { text: "Engineer · Builder", delay: 0.2 },
-          { text: "MSc · Griffith Dublin", delay: 0.28 },
-        ].map(({ text, delay }) => (
-          <motion.div key={text} {...up(delay)}>
-            <Typography sx={{ ...mono, color: "#505050" }}>{text}</Typography>
-          </motion.div>
-        ))}
+        <motion.div {...up(0.2)}>
+          <Typography
+            sx={{ ...mono, color: "#505050", letterSpacing: "0.06em" }}
+          >
+            Eligible to work in Ireland
+          </Typography>
+          <Typography
+            sx={{ ...mono, color: "#505050", letterSpacing: "0.06em" }}
+          >
+            (Stamp 1G)
+          </Typography>
+        </motion.div>
+        <motion.div {...up(0.28)}>
+          <Typography sx={{ ...mono, color: "#505050" }}>
+            MSc · Griffith Dublin
+          </Typography>
+        </motion.div>
       </Box>
 
-      {/* Main content */}
       <Box sx={{ pointerEvents: "all" }}>
-        <Box
+        <Typography
           component="h1"
           aria-label="Saim Kaskar"
-          sx={{ m: 0, p: 0, font: "inherit", fontWeight: "inherit" }}
+          sx={{
+            m: 0,
+            p: 0,
+            fontFamily: '"Clash Display",sans-serif',
+            fontWeight: 600,
+            fontSize: "clamp(4rem, 14vw, 14rem)",
+            lineHeight: 0.86,
+            letterSpacing: "-0.045em",
+            color: "#F5F5F5",
+          }}
         >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.01, delay: 0.3 }}
-          >
-            <ScrambleName text="Saim" color="#F5F5F5" baseDelay={400} />
-          </motion.div>
+          Saim
+          <Box component="span" sx={{ display: "block", color: "#3EFFC2" }}>
+            Kaskar.
+          </Box>
+        </Typography>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.01, delay: 0.3 }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "flex-end",
-                gap: { xs: 2, md: 3 },
-                flexWrap: "wrap",
-              }}
-            >
-              <ScrambleName text="Kaskar." color="#3EFFC2" baseDelay={800} />
-            </Box>
-          </motion.div>
-        </Box>
-
-        {/* Tagline */}
-        <motion.div {...up(1.2)}>
+        <motion.div {...up(0.15)}>
           <Typography
             sx={{
               fontFamily: '"Satoshi",sans-serif',
-              fontSize: { xs: "1.15rem", md: "1.5rem" },
+              fontSize: { xs: "1.05rem", md: "1.35rem" },
               letterSpacing: "-0.01em",
-              maxWidth: 640,
+              maxWidth: 720,
               mt: { xs: 2, md: 3 },
+              color: "#F5F5F5",
+              fontWeight: 500,
+              lineHeight: 1.35,
             }}
           >
-            <Box component="span" sx={{ color: "#F5F5F5", fontWeight: 600 }}>
-              Fighting AI with AI.
-            </Box>{" "}
-            <Box component="span" sx={{ color: "#707070", fontWeight: 400 }}>
-              Junior full-stack developer in Dublin.
-            </Box>
+            Full-stack developer (React, Node.js, Python) who builds AI
+            features. Dublin. Stamp 1G. Open to graduate and junior roles.
           </Typography>
         </motion.div>
 
-        {/* CTAs, simple, no repetition */}
-        <motion.div {...up(1.4)}>
+        <motion.div {...up(0.25)}>
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
-              gap: { xs: 4, md: 6 },
+              gap: { xs: 3, md: 4 },
               mt: { xs: 4, md: 5 },
               flexWrap: "wrap",
             }}
@@ -265,29 +187,43 @@ export function HeroText() {
             </MagneticButton>
 
             <MagneticButton>
-              <Box
-                component="a"
-                href="#contact"
-                sx={{
-                  textDecoration: "none",
-                  cursor: "pointer",
-                  "&:hover .label": { color: "#3EFFC2" },
-                }}
-              >
-                <Typography
-                  className="label"
-                  sx={{
-                    fontFamily: '"Satoshi",sans-serif',
-                    fontSize: { xs: "1rem", md: "1.1rem" },
-                    fontWeight: 500,
-                    color: "#707070",
-                    transition: "color 0.2s ease",
-                  }}
-                >
-                  Get in touch
-                </Typography>
+              <Box component="a" href="#contact" sx={linkSx}>
+                Get in touch
               </Box>
             </MagneticButton>
+
+            <MagneticButton>
+              <Box
+                component="a"
+                href={personal.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={linkSx}
+              >
+                GitHub
+              </Box>
+            </MagneticButton>
+
+            <MagneticButton>
+              <Box
+                component="a"
+                href={personal.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={linkSx}
+              >
+                LinkedIn
+              </Box>
+            </MagneticButton>
+
+            {/* Renders only when public/cv/saim-kaskar.pdf is on disk. */}
+            {showCv ? (
+              <MagneticButton>
+                <Box component="a" href={CV_HREF} sx={linkSx}>
+                  CV
+                </Box>
+              </MagneticButton>
+            ) : null}
           </Box>
         </motion.div>
       </Box>

@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { HeroSection } from "@/components/sections/Hero/HeroSection";
@@ -14,10 +16,14 @@ const mono = {
   fontSize: "0.7rem",
 };
 
+const showCv = fs.existsSync(
+  path.join(process.cwd(), "public/cv/saim-kaskar.pdf"),
+);
+
 export default function Home() {
   return (
     <Box component="main" sx={{ position: "relative", zIndex: 1, pt: "44px" }}>
-      <HeroSection />
+      <HeroSection showCv={showCv} />
       <AboutSection />
       <TechSection />
       <ProjectsSection />

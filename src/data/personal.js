@@ -1,9 +1,9 @@
 export const personal = {
   name: "Saim Kaskar",
-  role: "Junior Full-Stack Developer",
+  role: "Full-Stack Developer",
   tagline:
-    "Junior full-stack developer. I build with React and Node, and lately a lot of LLM work.",
-  bio: "I'm a junior full-stack developer, strongest on React, JavaScript, and Node. I can take a feature from the UI to the API to a deployed server. I've used LangChain and LangGraph in JobRadar and MeetX, so I know my way around RAG, structured output, and tracing. The NLP underneath comes from my degree: n-grams, regex, NLTK, spaCy, a bit of TensorFlow. I'm still early on the software side. The AI work is what I'm reading and building the most right now.",
+    "Full-stack developer (React, Node.js, Python) who builds AI features. Dublin. Stamp 1G. Open to graduate and junior roles.",
+  bio: "I build full-stack, mostly React, Node.js, and Python, and a lot of the recent work is AI features on top of that. I'm in Dublin, eligible to work in Ireland (Stamp 1G), and open to graduate and junior roles. I can take a feature from the UI, through the API, and onto a server I deployed. Candour is the job-search app: LangChain, LangGraph, and a FAISS index. The NLP part is from the degree: n-grams, regex, NLTK, spaCy, and a bit of TensorFlow.",
   location: "Dublin, Ireland",
   email: "saimkaskar1@gmail.com",
   phone: "+353 89 446 3413",
@@ -23,7 +23,8 @@ export const personal = {
       current: true,
       highlights: [
         "Built and delivered 10+ production web apps for real paying clients: billing systems, inventory tools, marketing sites.",
-        "One client's marketing site directly drove 15% of new customer acquisitions in its first period after launch.",
+        "One client told me the site I built helped bring in about 15% of their new customers after launch.",
+        "Memon Cloth Store and South Asia Collective are two of them, both still up.",
         "Built a live inventory management system for a restaurant group, replacing manual tracking with accurate digital records.",
         "Integrated LLM and ML features into several client projects to automate repetitive user workflows.",
         "Handled full deployment pipeline on every project: AWS/VPS, domain, SSL, CI/CD, performance tuning.",
@@ -38,7 +39,7 @@ export const personal = {
       current: false,
       highlights: [
         "Spent two years working part-time alongside senior engineers on real production problems, not toy tasks. The formal internship (Apr–Aug 2024) was the tail end of that, not the start of it.",
-        "Built the full company website in React and Node.js, improved application efficiency by 25% and cross-browser compatibility by 30% through component-level optimisation.",
+        "Optimising individual components lifted application efficiency by 25% and cross-browser compatibility by 30%.",
         "Used Figma for UI prototyping and design handoff throughout.",
         "Wrote unit and black-box tests on new features, worked in an Agile team, took code review feedback from engineers who'd been doing this a decade longer than me.",
         "Picked up Python ML integration on the job, alongside the core frontend work.",

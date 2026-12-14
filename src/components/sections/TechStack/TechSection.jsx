@@ -6,7 +6,9 @@ import Typography from "@mui/material/Typography";
 import { motion, AnimatePresence, useInView } from "motion/react";
 import { techCategories } from "@/data/techStack";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
-import { SectionModel } from "@/components/shared/SectionModel";
+import { LazyModel } from "@/components/shared/LazyModel";
+import { useWhenNear } from "@/hooks/useWhenNear";
+import { useIsMobile } from "@/hooks/useMediaQuery";
 import { useCursorState } from "@/hooks/useCursorState";
 
 const TechGlobe = dynamic(
@@ -121,6 +123,8 @@ function CodeRow({ tech, idx }) {
         component="img"
         src={tech.icon}
         alt=""
+        loading="lazy"
+        decoding="async"
         sx={{
           width: { xs: 14, md: 16 },
           height: { xs: 14, md: 16 },
@@ -218,6 +222,8 @@ function MobileChips({ cat }) {
               component="img"
               src={tech.icon}
               alt=""
+              loading="lazy"
+              decoding="async"
               sx={{ width: 13, height: 13, objectFit: "contain" }}
               onError={(e) => {
                 e.target.style.display = "none";
@@ -252,6 +258,8 @@ function MobileChips({ cat }) {
 export function TechSection() {
   const [active, setActive] = useState(0);
   const [globeMode, setGlobeMode] = useState("overview");
+  const [globeRef, showGlobe] = useWhenNear("320px");
+  const isMobile = useIsMobile();
   const editorRef = useRef(null);
   const inView = useInView(editorRef, { once: true });
   const { setState } = useCursorState();
@@ -268,7 +276,7 @@ export function TechSection() {
           "linear-gradient(180deg, transparent 0%, #0E0E0E 50%, transparent 100%)",
       }}
     >
-      <SectionModel
+      <LazyModel
         path="/models/alien.glb"
         scale={0.6}
         sx={{ top: 24, right: { xs: 24, md: 64 } }}
@@ -314,20 +322,22 @@ export function TechSection() {
       </Box>
 
       {/* Globe */}
-      <Box sx={{ display: "block" }}>
-        <TechGlobe
-          selectedKey={
-            globeMode === "detail" ? techCategories[active].key : null
-          }
-          onSelect={(key) => {
-            const idx = techCategories.findIndex((c) => c.key === key);
-            if (idx >= 0) {
-              setActive(idx);
-              setGlobeMode("detail");
+      <Box ref={globeRef} sx={{ minHeight: { xs: 0, md: 520 } }}>
+        {showGlobe && !isMobile ? (
+          <TechGlobe
+            selectedKey={
+              globeMode === "detail" ? techCategories[active].key : null
             }
-          }}
-          onBack={() => setGlobeMode("overview")}
-        />
+            onSelect={(key) => {
+              const idx = techCategories.findIndex((c) => c.key === key);
+              if (idx >= 0) {
+                setActive(idx);
+                setGlobeMode("detail");
+              }
+            }}
+            onBack={() => setGlobeMode("overview")}
+          />
+        ) : null}
       </Box>
 
       {/* Legend */}

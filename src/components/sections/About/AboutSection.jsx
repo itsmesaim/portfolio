@@ -157,10 +157,12 @@ export function AboutSection() {
           >
             Finished that Master in Computing at Griffith College Dublin, and
             I'm back to freelancing full-time, this time building my own things
-            too.{" "}
+            too. Day to day that's React, Node.js, and Python, with AI features
+            on the newer work. Eligible to work in Ireland (Stamp 1G), and open
+            to graduate and junior roles.{" "}
             <Box
               component="a"
-              href="https://jobradar.saimjs.com"
+              href="https://candourai.saimjs.com"
               target="_blank"
               rel="noopener"
               sx={{
@@ -170,7 +172,7 @@ export function AboutSection() {
                 "&:hover": { borderBottomColor: "#3EFFC2" },
               }}
             >
-              JobRadar AI
+              Candour (formerly JobRadar AI)
             </Box>{" "}
             is the main one right now. It rates job listings against your CV and
             drafts the application, using LangChain, LangGraph, and a FAISS

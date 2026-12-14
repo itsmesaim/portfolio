@@ -5,8 +5,6 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useMousePosition } from "@/hooks/useMousePosition";
 
-useGLTF.preload("/models/avatar.glb");
-
 export function AvatarModel({ position = [0, -1.4, 0] }) {
   const groupRef = useRef(null);
   const mouse = useMousePosition();

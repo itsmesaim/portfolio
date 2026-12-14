@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { ContactForm } from "./ContactForm";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
-import { SectionModel } from "@/components/shared/SectionModel";
+import { LazyModel } from "@/components/shared/LazyModel";
 import { personal } from "@/data/personal";
 import { useCursorState } from "@/hooks/useCursorState";
 
@@ -40,7 +40,7 @@ export function ContactSection() {
         px: { xs: 3, md: 5, lg: 6 },
       }}
     >
-      <SectionModel
+      <LazyModel
         path="/models/astronaut.glb"
         scale={0.55}
         sx={{ top: 24, right: { xs: 24, md: 64 } }}

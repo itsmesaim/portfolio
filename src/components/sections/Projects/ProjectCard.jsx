@@ -349,6 +349,46 @@ export function ProjectCard({ project, index, onClick }) {
             {project.description}
           </Typography>
 
+          {(project.live || project.github) && (
+            <Box
+              sx={{ display: "flex", flexWrap: "wrap", gap: 2, mb: 3 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {project.live && (
+                <Typography
+                  component="a"
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{
+                    ...mono,
+                    color: "#3EFFC2",
+                    textDecoration: "none",
+                    "&:hover": { textDecoration: "underline" },
+                  }}
+                >
+                  Live
+                </Typography>
+              )}
+              {project.github && (
+                <Typography
+                  component="a"
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{
+                    ...mono,
+                    color: "#3EFFC2",
+                    textDecoration: "none",
+                    "&:hover": { textDecoration: "underline" },
+                  }}
+                >
+                  GitHub
+                </Typography>
+              )}
+            </Box>
+          )}
+
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
             {project.stack.map((tech) => (
               <Typography

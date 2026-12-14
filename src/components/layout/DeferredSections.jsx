@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useWhenNear } from "@/hooks/useWhenNear";
 
 const JourneySection = dynamic(
   () =>
@@ -19,10 +20,15 @@ const ContactSection = dynamic(
 );
 
 export function DeferredSections() {
+  const [ref, near] = useWhenNear("480px");
   return (
-    <>
-      <JourneySection />
-      <ContactSection />
-    </>
+    <div ref={ref}>
+      {near ? (
+        <>
+          <JourneySection />
+          <ContactSection />
+        </>
+      ) : null}
+    </div>
   );
 }

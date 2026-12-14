@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-const PARTICLE_COUNT_DESKTOP = 70;
-const PARTICLE_COUNT_MOBILE = 36;
+const PARTICLE_COUNT_DESKTOP = 28;
+const PARTICLE_COUNT_MOBILE = 14;
 const CONNECTION_DIST = 140;
 const MOUSE_RADIUS = 110;
 const MINT = "62, 255, 194";

@@ -1,28 +1,9 @@
 "use client";
-import dynamic from "next/dynamic";
 import Box from "@mui/material/Box";
 import { HeroText } from "./HeroText";
 import { ScrollHint } from "./ScrollHint";
 
-const HeroCanvas = dynamic(
-  () => import("./HeroCanvas").then((m) => m.HeroCanvas),
-  { ssr: false, loading: () => <HeroFallback /> },
-);
-
-function HeroFallback() {
-  return (
-    <Box
-      sx={{
-        position: "absolute",
-        inset: 0,
-        background:
-          "radial-gradient(ellipse at 75% 50%, rgba(62,255,194,0.06) 0%, transparent 65%)",
-      }}
-    />
-  );
-}
-
-export function HeroSection() {
+export function HeroSection({ showCv = false }) {
   return (
     <Box
       id="hero"
@@ -35,8 +16,15 @@ export function HeroSection() {
         overflow: "hidden",
       }}
     >
-      <HeroCanvas />
-      <HeroText />
+      <Box
+        sx={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "radial-gradient(ellipse at 75% 50%, rgba(62,255,194,0.06) 0%, transparent 65%)",
+        }}
+      />
+      <HeroText showCv={showCv} />
       <ScrollHint />
 
       {/* Bottom fade */}
